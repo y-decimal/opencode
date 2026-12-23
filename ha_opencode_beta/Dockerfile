@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
     && rm -rf /var/lib/apt/lists/*
 COPY --from=openchamber-bun /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /opt/openchamber-preview
-ARG OPENCHAMBER_REVISION=1232eeb7bb6fdd94586e4e48bf7f669e33e10e0e
+ARG OPENCHAMBER_REVISION=8cab50514951bc64afa8215c029426ea51f373c2
 RUN git init \
     && git remote add origin https://github.com/openchamber/openchamber.git \
     && git -c http.version=HTTP/1.1 fetch --depth 1 origin "${OPENCHAMBER_REVISION}" \
