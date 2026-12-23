@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.9.1
+
+Fork pin bump: OpenCode CLI/plugin **2.6.6** and OpenChamber **2.11.2** (`8cab50514951bc64afa8215c029426ea51f373c2`), with the security-lock regeneration and the workspace-recovery patch ported to the new OpenChamber source. Back up before updating; the upgrade validates a copy of your OpenCode 2.5.1 history before switching to 2.6.6.
+
 ## 3.9.0
 
 First y-decimal fork release, based on upstream **3.6.0** with unchanged runtime pins (OpenCode **2.5.1**, OpenChamber **2.10.0**, HAB **1.12.1**). Only the distribution identity changed: this fork publishes its own images at `ghcr.io/y-decimal/ha_opencode` from `https://github.com/y-decimal/opencode`. See `FORK.md` for provenance and the divergence list.

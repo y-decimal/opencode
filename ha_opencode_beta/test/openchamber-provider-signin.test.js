@@ -12,7 +12,7 @@ function fixture(t, newline = "\n") {
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const target = path.join(root, "packages/ui/src/components/sections/providers/ProviderOAuthMethods.tsx");
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  // Independent anchor from pinned OpenChamber 2.10.0. The original component's
+  // Independent anchor from pinned OpenChamber 2.11.2. The original component's
   // method labels, SDK calls, polling and cancellation must remain untouched.
   const original = `// upstream authentication stays unchanged
         {attempt.url && (

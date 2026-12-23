@@ -17,7 +17,9 @@ function patchWorkspaceRecovery(root) {
   const router = 'packages/ui/src/hooks/useRouter.ts';
   const routerSource = fs.readFileSync(path.join(root, router), 'utf8').replace(/\r\n/g, '\n');
   const init = '  const initializedRef = React.useRef(false);';
-  const apply = '        await applyRouteState(request.route, request.handoff, request.initial);';
+  const apply3 = '        await applyRouteState(request.route, request.handoff, request.initial);';
+  const apply4 = '        await applyRouteState(request.route, request.handoff, request.initial, request.leaveDecision);';
+  const apply = routerSource.includes(apply4) ? apply4 : apply3;
   if (routerSource.split(init).length !== 2 || routerSource.split(apply).length !== 2 ||
       routerSource.includes('routerMounted')) {
     throw new Error('Unexpected workspace recovery source: ' + router);
