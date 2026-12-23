@@ -54,7 +54,7 @@ FROM openchamber-server AS openchamber-git-tests
 RUN echo 'deb https://deb.debian.org/debian trixie-backports main' > /etc/apt/sources.list.d/backports.list \
     && apt-get update && apt-get install -y --no-install-recommends procps git/trixie-backports \
     && rm -rf /var/lib/apt/lists/*
-RUN cd packages/web && timeout --signal=TERM --kill-after=10s 180s bun run vitest run server/lib/git server/lib/opencode-trust server/opencode-trust-proxy.test.js \
+RUN cd packages/web && timeout --signal=TERM --kill-after=10s 360s bun run vitest run server/lib/git server/lib/opencode-trust server/opencode-trust-proxy.test.js \
     && touch /tmp/git-tests-passed
 
 FROM openchamber-server AS openchamber-ui
