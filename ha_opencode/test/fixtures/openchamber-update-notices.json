@@ -1,5 +1,5 @@
 {
-  "revision": "1232eeb7bb6fdd94586e4e48bf7f669e33e10e0e",
+  "revision": "8cab50514951bc64afa8215c029426ea51f373c2",
   "source": "packages/ui/src/lib/i18n/messages/*.ts: opencodeUpdate.toast.available.manualDescription",
   "messages": {
     "gl": "Versión {version} dispoñible. Actualiza OpenCode da mesma forma en que o instalaches e despois reinicia OpenChamber.",

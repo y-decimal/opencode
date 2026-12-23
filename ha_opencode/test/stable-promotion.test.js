@@ -38,7 +38,7 @@ test("stable promotion aligns the native runtime and immutable UI pins", () => {
   const build = yaml("build.yaml");
   const pkg = JSON.parse(read("rootfs/opt/opencode-v2-homeassistant/package.json"));
   const lock = JSON.parse(read("rootfs/opt/opencode-v2-homeassistant/package-lock.json"));
-  assert.equal(build.args.OPENCODE_V2_VERSION, "2.5.1");
+  assert.equal(build.args.OPENCODE_V2_VERSION, "2.6.6");
   assert.equal(pkg.dependencies["@opencode/cli"], build.args.OPENCODE_V2_VERSION);
   assert.equal(pkg.dependencies["@opencode/plugin"], build.args.OPENCODE_V2_VERSION);
   assert.deepEqual(lock.packages[""].dependencies, pkg.dependencies);
@@ -46,8 +46,8 @@ test("stable promotion aligns the native runtime and immutable UI pins", () => {
   assert.equal(pkg.devDependencies["opencode-stable-previous"], "npm:@opencode/cli@2.1.4");
   assert.equal(pkg.devDependencies["opencode-353-previous"], "npm:@opencode/cli@2.3.0");
   assert.equal(pkg.devDependencies["opencode-360b0-previous"], "npm:@opencode/cli@2.4.1");
-  assert.equal(build.args.OPENCHAMBER_VERSION, "2.10.0");
-  assert.equal(build.args.OPENCHAMBER_REVISION, "1232eeb7bb6fdd94586e4e48bf7f669e33e10e0e");
+  assert.equal(build.args.OPENCHAMBER_VERSION, "2.11.2");
+  assert.equal(build.args.OPENCHAMBER_REVISION, "8cab50514951bc64afa8215c029426ea51f373c2");
   assert.equal(build.args.HAB_VERSION, "1.12.1");
   assert.equal(build.args.HAB_REVISION, "822acf9f8fedbc6bd00957132feabfb1988d24a1");
   const docker = read("Dockerfile");
@@ -69,7 +69,7 @@ test("stable promotion preserves the reviewed Zigporter compatibility overlay an
   assert.match(migration, /^V2_UPGRADE_SOURCES = .*"2\.1\.4"/m);
   assert.match(migration, /^V2_UPGRADE_SOURCES = .*"2\.3\.0"/m);
   assert.match(migration, /^V2_UPGRADE_SOURCES = .*"2\.4\.1"/m);
-  assert.match(migration, /^V2_UPGRADE_TARGET = "2\.5\.1"$/m);
+  assert.match(migration, /^V2_UPGRADE_TARGET = "2.6.6"$/m);
   assert.match(migration, /restore_project_maintenance\(baseline, target\)/);
   assert.match(read("rootfs/opt/ha-mcp-server/index.js"), /withHabRegistryInvalidation/);
   assert.match(read("rootfs/etc/s6-overlay/s6-rc.d/init-opencode/run"), /agents-importer\.js "\$\{V2_CONFIG_TEMP\}"/);

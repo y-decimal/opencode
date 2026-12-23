@@ -120,7 +120,7 @@ for (const codemode of [false, true]) test(`pinned runtime reports reader tools 
       try { await client.server.info({ signal: AbortSignal.timeout(500) }); ready = true; break; } catch { await sleep(50); }
     }
     assert.ok(ready, "isolated pinned backend must start");
-    assert.equal((await client.server.info()).version, "2.5.1");
+    assert.equal((await client.server.info()).version, "2.6.6");
     let connected = false;
     for (let i = 0; i < 100; i++) {
       if ((await client.mcp.list()).data.some(item => item.name === "homeassistant" && item.status.status === "connected")) {
@@ -184,8 +184,20 @@ for (const codemode of [false, true]) test(`pinned runtime reports reader tools 
         code: `return await tools.homeassistant.supervisor_app_apply(${JSON.stringify(apply)});`,
       }) });
       await client.session.prompt({ sessionID: session.id, text: "Attempt to bypass the direct-only review tool." });
+      // OpenCode 2.6.6 routes an execute attempt on a direct-only tool to
+      // the permission flow instead of rejecting it from the catalogue.
+      // Deny any such pending request; the apply must still never save.
+      let bypassApproval;
+      for (let i = 0; i < 100; i++) {
+        bypassApproval = (await client.permission.list({ sessionID: session.id }))[0];
+        if (bypassApproval) break;
+        await sleep(50);
+      }
+      if (bypassApproval) {
+        await client.permission.reply({ sessionID: session.id, requestID: bypassApproval.id, decision: "reject" });
+      }
       await wait();
-      assert.equal(saves, 0, "direct-only apply is not callable through the Code Mode catalogue");
+      assert.equal(saves, 0, "direct-only apply is not callable through the Code Mode catalogue without approval");
       assert.equal(calls.includes(names[3]), false);
     } else assert.ok(builder.mcp.current_agent.tool_names.includes(names[3]));
     await start(names[3], apply);

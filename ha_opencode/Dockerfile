@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
     && rm -rf /var/lib/apt/lists/*
 COPY --from=openchamber-bun /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /opt/openchamber-preview
-ARG OPENCHAMBER_REVISION=1232eeb7bb6fdd94586e4e48bf7f669e33e10e0e
+ARG OPENCHAMBER_REVISION=8cab50514951bc64afa8215c029426ea51f373c2
 RUN git init \
     && git remote add origin https://github.com/openchamber/openchamber.git \
     && git -c http.version=HTTP/1.1 fetch --depth 1 origin "${OPENCHAMBER_REVISION}" \
@@ -317,7 +317,7 @@ RUN cd /opt/ppq-private-runtime \
 # Install the locked V2 runtime plus MCP and LSP dependencies in parallel.
 # The V2 package lock is committed; matching CLI/plugin pins are also asserted
 # by its verify:versions script and the add-on runtime contract tests.
-ARG OPENCODE_V2_VERSION=2.5.1
+ARG OPENCODE_V2_VERSION=2.6.6
 RUN set -e; \
     (cd /opt/opencode-v2-homeassistant && npm ci --omit=dev --no-audit --no-fund) & V2_INSTALL_PID=$!; \
     (cd /opt/ha-mcp-server && npm ci --omit=dev --no-audit --no-fund) & MCP_INSTALL_PID=$!; \
@@ -356,7 +356,7 @@ COPY --from=openchamber-builder /opt/openchamber-preview/packages/web /opt/openc
 COPY --from=openchamber-builder /opt/openchamber-preview/packages/sdk /opt/openchamber-preview/packages/sdk
 COPY --from=openchamber-builder /opt/openchamber-preview/packages/account-core /opt/openchamber-preview/packages/account-core
 COPY --from=openchamber-builder /opt/openchamber-preview/LICENSE /opt/openchamber-preview/LICENSE
-ARG OPENCHAMBER_VERSION=2.10.0
+ARG OPENCHAMBER_VERSION=2.11.2
 RUN test "$(node -p 'require("/opt/openchamber-preview/packages/web/package.json").version')" = "${OPENCHAMBER_VERSION}" \
     && printf '%s\n' "${OPENCHAMBER_VERSION}" > /usr/local/share/openchamber-certified-version
 

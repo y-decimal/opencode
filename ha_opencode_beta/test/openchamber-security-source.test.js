@@ -13,7 +13,7 @@ async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'ha-security-source-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const files = {
-    'package.json': JSON.stringify({ name: 'openchamber-monorepo', version: '2.10.0', overrides: {} }),
+    'package.json': JSON.stringify({ name: 'openchamber-monorepo', version: '2.11.2', overrides: {} }),
     'packages/web/server/lib/git/service.ts': [
       "import { simpleGit } from './simple-git-loader.js';", 'const simpleGitEnvOptions = (env: NodeJS.ProcessEnv) => {',
       'return { allowEnvironment: Object.keys(env), unsafe };', '!isKeptOutOfGitOverlay(name)',

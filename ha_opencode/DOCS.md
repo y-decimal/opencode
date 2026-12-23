@@ -3,12 +3,12 @@
 Your Home Assistant configuration assistant, powered by OpenCode V2. Use the
 terminal or OpenChamber web workspace with one shared, app-managed backend.
 
-## Upgrading to 3.9.0
+## Upgrading to 3.9.1
 
-Stable **3.9.0** is the y-decimal fork of the upstream 3.6.0 release (see FORK.md at the repository root). Finish active requests, take a Home
+Stable **3.9.1** is the y-decimal fork of the upstream 3.6.0 release, bumped to OpenCode 2.6.6 and OpenChamber 2.11.2 (see FORK.md at the repository root). Finish active requests, take a Home
 Assistant backup including OpenCode and your Home Assistant configuration,
 then update the existing **OpenCode** app in place. The upgrade from 3.5.4
-validates a copy of your OpenCode 2.4.1 history before switching to 2.5.1.
+validates a copy of your OpenCode 2.5.1 history before switching to 2.6.6.
 Keep the old data and migration journal if validation stops. Rollback requires
 the pre-upgrade Home Assistant backup. Installing stable alongside beta does
 not move beta's conversations, settings or sign-ins.
@@ -20,7 +20,7 @@ directory after restore. The backup taken **before** updating still uses the
 previous version's policy. Include Home Assistant configuration for files
 under `/homeassistant`.
 
-OpenChamber 2.10.0 keeps client pairing available but disables Machines and
+OpenChamber 2.11.2 keeps client pairing available but disables Machines and
 cross-machine file access. If ingress expires, reopen the app from Home Assistant.
 For a missing workspace, choose a valid folder to start a new draft. The
 original conversation keeps its history and directory.
@@ -522,7 +522,7 @@ at `/usr/share/doc/ha-opencode/NOTICE` and in this repository's
 
 ## OpenCode 3.3 at a glance
 
-- **Official V2 runtime**: CLI and plugin are pinned to OpenCode `2.5.1` using the official `@opencode` packages.
+- **Official V2 runtime**: CLI and plugin are pinned to OpenCode `2.6.6` using the official `@opencode` packages.
 - **Forward state upgrades**: Earlier V2 data upgrades through a validated private copy, preserving conversations, sign-ins and permissions. Successful upgrades remove obsolete generations; failed conversion preserves its input and reports an error. There is no application runtime fallback or rollback selector.
 - **V2-only runtime**: One pinned OpenCode V2 server replaces V1 and the runtime selector. The server runs as root for Home Assistant filesystem compatibility; its attached terminal runs as UID `60001`.
 - **Managed CLI**: `opencode` and `opencode2` address the same V2 server. `opencode status`, `opencode service status`, and `opencode api GET /api/info` inspect the existing server without starting another daemon.
@@ -533,7 +533,7 @@ at `/usr/share/doc/ha-opencode/NOTICE` and in this repository's
 - **ESPHome 2026.8 support**: Device Builder migrations can be previewed as validated, hash-guarded candidates; structured DNS/mDNS/ICMP troubleshooting and bounded crash decoding are available; naturally completed log and job streams now finish immediately.
 - **Startup hooks**: Your own `.sh` scripts, kept in your configuration directory, run once every time the add-on starts — the supported way to add a bridge or a small service without editing files inside the container, which never survives a restart. Off by default. See [Startup Hooks (Beta)](#startup-hooks-beta).
 - **Home context**: Sessions now start knowing your installation. A generated **Install briefing** describes your setup (version, areas, entity counts, configuration layout, integrations), **decision notes** carry lasting decisions between sessions once you approve them, and `AGENTS.local.md` holds your own instructions where add-on updates cannot overwrite them. Both options default on and switch off independently. See [Home Context (Beta)](#home-context-beta).
-- **OpenChamber V2**: The web interface is built from pinned release `2.10.0` source and a reviewed security dependency lock. It attaches to the same app-owned V2 backend as the terminal, with independently supervised UI lifecycle and Ingress-adapted assets.
+- **OpenChamber V2**: The web interface is built from pinned release `2.11.2` source and a reviewed security dependency lock. It attaches to the same app-owned V2 backend as the terminal, with independently supervised UI lifecycle and Ingress-adapted assets.
 - **Native Home Assistant MCP bridge**: New installations use Home Assistant's configured `/api/mcp` endpoint. Upgrades preserve effective enablement. You can also select Assist or a custom registered API.
 - **Compact Home Assistant context**: New `get_home_context` MCP tool gives agents focused area/domain/entity context with area and device metadata instead of broad state dumps.
 - **Native LLM provider development guide**: New `get_ha_llm_development_guide` MCP tool helps custom integration authors build `<integration>/llm.py` tool providers aligned with Home Assistant's upstream architecture.
@@ -1069,7 +1069,7 @@ native tools. The bridge preserves supplied request metadata but does not invent
 a room/device identity. Native errors should be reported rather than retried
 through broader administrative tools.
 
-Local qualification uses the pinned OpenCode `2.5.1` process, the app's MCP
+Local qualification uses the pinned OpenCode `2.6.6` process, the app's MCP
 registration/forwarding code, and controlled HA/provider fixtures. It covers
 prompt consumption, resource discovery, fresh native context calls, required
 argument validation and read-only policy. Resource reads/cancellation also have
@@ -1154,8 +1154,8 @@ validity; HA has no atomic conditional save, so a final read/save race remains.
 Marketplace requires HA 2026.11+. CLI updates arrive
 through app updates; use dedicated ESPHome tools for long-running firmware work.
 
-OpenChamber is built from release `2.10.0`, source commit
-`1232eeb7bb6fdd94586e4e48bf7f669e33e10e0e`. Its client
+OpenChamber is built from release `2.11.2`, source commit
+`8cab50514951bc64afa8215c029426ea51f373c2`. Its client
 dependencies are independent of the app's backend pin.
 
 The web interface includes the upstream Work sidebar, server-backed drafts, session

@@ -1,6 +1,6 @@
 # Beta 3.6.0b1: runtime and UI upgrade
 
-Qualify OpenCode CLI/plugin 2.5.1 and OpenChamber 2.10.0 together. Check the
+Qualify OpenCode CLI/plugin 2.6.6 and OpenChamber 2.11.2 together. Check the
 copy-on-write upgrade from 3.6.0b0 (OpenCode 2.4.1), existing conversations,
 provider sign-in, Usage and ingress recovery. The Home Assistant image disables
 Machines and cross-machine file transfers through `/etc/openchamber/policy.json`;
