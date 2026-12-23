@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.9.0
+
+First y-decimal fork release, based on upstream **3.6.0** with unchanged runtime pins (OpenCode **2.5.1**, OpenChamber **2.10.0**, HAB **1.12.1**). Only the distribution identity changed: this fork publishes its own images at `ghcr.io/y-decimal/ha_opencode` from `https://github.com/y-decimal/opencode`. See `FORK.md` for provenance and the divergence list.
+
 ## 3.6.0
 
 **Back up first, then update the existing stable app in place.** This release promotes **3.6.0b2** with OpenCode CLI/plugin **2.5.1**, OpenChamber **2.10.0** and HAB **1.12.1**. The upgrade from 3.5.4 validates a copy of your history before switching. Stable and beta keep separate data. See the [upgrade and rollback notes](https://github.com/magnusoverli/opencode/blob/v3.6.0/ha_opencode/DOCS.md#upgrading-to-360).

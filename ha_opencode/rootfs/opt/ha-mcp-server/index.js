@@ -1631,7 +1631,7 @@ function loadLocalDeprecationPatterns() {
  * GitHub URL for the latest deprecation patterns.
  * This allows pattern updates between add-on releases.
  */
-const GITHUB_PATTERNS_URL = "https://raw.githubusercontent.com/magnusoverli/opencode/main/ha_opencode/rootfs/opt/shared/deprecation-patterns.json";
+const GITHUB_PATTERNS_URL = "https://raw.githubusercontent.com/y-decimal/opencode/main/ha_opencode/rootfs/opt/shared/deprecation-patterns.json";
 
 /**
  * HA Alerts JSON endpoint (public, no auth required).

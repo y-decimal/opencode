@@ -31,6 +31,6 @@ test("stable MCP and LSP pattern refreshes use the promoted stable rules", () =>
     const source = readFileSync(join(addonRoot, "rootfs/opt", server), "utf8");
     const url = source.match(/const GITHUB_PATTERNS_URL = "([^"]+)";/);
     assert.ok(url, `${server} must declare its pattern source`);
-    assert.equal(url[1], "https://raw.githubusercontent.com/magnusoverli/opencode/main/ha_opencode/rootfs/opt/shared/deprecation-patterns.json");
+    assert.equal(url[1], "https://raw.githubusercontent.com/y-decimal/opencode/main/ha_opencode/rootfs/opt/shared/deprecation-patterns.json");
   }
 });

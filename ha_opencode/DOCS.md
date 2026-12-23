@@ -3,9 +3,9 @@
 Your Home Assistant configuration assistant, powered by OpenCode V2. Use the
 terminal or OpenChamber web workspace with one shared, app-managed backend.
 
-## Upgrading to 3.6.0
+## Upgrading to 3.9.0
 
-Stable **3.6.0** promotes **3.6.0b2**. Finish active requests, take a Home
+Stable **3.9.0** is the y-decimal fork of the upstream 3.6.0 release (see FORK.md at the repository root). Finish active requests, take a Home
 Assistant backup including OpenCode and your Home Assistant configuration,
 then update the existing **OpenCode** app in place. The upgrade from 3.5.4
 validates a copy of your OpenCode 2.4.1 history before switching to 2.5.1.

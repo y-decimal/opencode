@@ -17,7 +17,7 @@ test("stable promotion retains stable identity, storage defaults and optional sp
   const config = yaml("config.yaml");
   assert.equal(config.name, "OpenCode");
   assert.equal(config.slug, "ha_opencode");
-  assert.equal(config.image, "ghcr.io/magnusoverli/ha_opencode");
+  assert.equal(config.image, "ghcr.io/y-decimal/ha_opencode");
   assert.match(config.version, /^\d+\.\d+\.\d+$/);
   assert.equal(config.panel_title, "OpenCode");
   assert.equal(config.options.openchamber_allow_remote_speech, false);
