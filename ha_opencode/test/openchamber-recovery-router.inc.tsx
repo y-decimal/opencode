@@ -15,7 +15,7 @@ test('a delayed session list cannot put a recovered historical URL back', async 
     expect(loading).toBe(true);
     await act(async () => root.render(null));
     useSessionUIStore.getState().openNewSessionDraft({ target: 'project', directoryOverride: '/project' });
-    replaceURL('/');
+    window.history.replaceState({}, '', '/');
     await act(async () => { release(); await paused; });
     expect(window.location.search).toBe('');
   } finally {
