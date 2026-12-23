@@ -17,6 +17,8 @@ function response() {
     setHeader(key, value) { this.headers[key.toLowerCase()] = value; },
     json(value) { this.body = value; return this; },
     type() { return this; }, send(value) { this.body = value; return this; },
+    // 2.11.2 sendSessionStatus writes the JSON body via res.end(text).
+    end(value) { this.body = typeof value === "string" ? JSON.parse(value) : value; return this; },
   };
 }
 
