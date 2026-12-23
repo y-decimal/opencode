@@ -1,0 +1,47 @@
+---
+# TEMPORARY spike tooling (y-decimal fork): regenerate the Bun security
+# lock for the pinned OpenChamber revision on a GitHub runner and expose
+# it as a workflow artifact. Deleted before the pin bump lands on main;
+# the generated lock itself is committed under
+# ha_opencode{,_beta}/rootfs/opt/openchamber/security.bun.lock.
+name: Regen security lock (temporary)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: openchamber/openchamber
+          ref: 8cab50514951bc64afa8215c029426ea51f373c2
+          path: oc
+          fetch-depth: 1
+      - name: Apply fork security patch and smoke-test workspace port
+        run: |
+          mkdir -p /tmp/sec
+          cp ha_opencode/rootfs/opt/openchamber/patch-security-dependencies.cjs ha_opencode/rootfs/opt/openchamber/security-overrides.json /tmp/sec/
+          node /tmp/sec/patch-security-dependencies.cjs oc
+          cp -r oc oc-ws-smoke
+          node ha_opencode/rootfs/opt/openchamber/patch-workspace-recovery.cjs oc-ws-smoke
+      - name: Generate lock with pinned Bun
+        run: |
+          docker run --rm -v "$PWD/oc:/oc" -w /oc oven/bun:1.4.5-slim sh -c 'test "$(bun --version)" = "1.4.5" && bun install --ignore-scripts'
+      - name: Verify reviewed overrides resolved in lock
+        run: |
+          python3 - <<'PY'
+          import json
+          lock = json.load(open("oc/bun.lock"))
+          text = open("oc/bun.lock").read()
+          for needle in ['"qs@6.17.1"', '"ws@8.23.2"', '"zod@4.6.7"', '"simple-git@4.1.0"']:
+              assert needle.strip('"') in text or needle in text, needle
+          print("override pins present in generated lock")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-bun-lock-2112
+          path: oc/bun.lock
+          if-no-files-found: error
